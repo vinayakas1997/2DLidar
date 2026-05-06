@@ -49,7 +49,8 @@ class Detector(object):
                 )
             )
 
-        ckpt = torch.load(ckpt_file)
+        map_location = torch.device('cuda' if gpu else 'cpu')
+        ckpt = torch.load(ckpt_file, map_location=map_location)
         self._model.load_state_dict(ckpt["model_state"])
 
         self._model.eval()
